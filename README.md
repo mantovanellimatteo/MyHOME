@@ -9,9 +9,12 @@
 </p>
 
 # MyHOME (Modernized Fork)
-**Version: v1.6.1**
+**Version: v1.6.2-alpha.2**
 
 ## 🌟 Changelog
+* **v1.6.2-alpha.2** – **Home Assistant 2026.12 compatibility**
+  - Normalize gateway manufacturer, model and firmware before device registration so list-valued discovery data no longer blocks setup. Existing configuration entries stay unchanged.
+  - Use Python’s built-in three-second timeout for gateway discovery, removing the dependency on `async_timeout`.
 * **v1.6.1**: **Renaming Entities Works Again & Cleaner Names!**
   - **Fix – Renaming Entities**: Changing the entity ID of a MyHOME entity from the UI made it disappear until the next restart (`Error adding entity`), because devices were linked to the gateway with the deprecated `via_device`. They now use `via_device_id`, as required by recent Home Assistant versions; the old way is still used on older versions.
   - **Fix – Duplicated Sensor Names**: Power and energy sensors no longer repeat the device name in their friendly name (e.g. "Total power Total power Power" is now "Total power Power"). Entity IDs of existing sensors are not changed, so automations and dashboards keep working.
