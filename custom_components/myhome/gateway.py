@@ -77,6 +77,15 @@ from .button import (
 )
 
 
+def _device_text(value):
+    """Normalize scalar and list metadata from gateway discovery."""
+    if isinstance(value, (list, tuple)):
+        return next((text for item in value if (text := _device_text(item))), None)
+    if isinstance(value, (str, int, float)):
+        return str(value).strip() or None
+    return None
+
+
 class MyHOMEGatewayHandler:
     """Manages a single MyHOME Gateway."""
 
@@ -89,10 +98,10 @@ class MyHOMEGatewayHandler:
             "ssdp_st": config_entry.data[CONF_SSDP_ST],
             "deviceType": config_entry.data[CONF_DEVICE_TYPE],
             "friendlyName": config_entry.data[CONF_FRIENDLY_NAME],
-            "manufacturer": config_entry.data[CONF_MANUFACTURER],
+            "manufacturer": _device_text(config_entry.data[CONF_MANUFACTURER]),
             "manufacturerURL": config_entry.data[CONF_MANUFACTURER_URL],
-            "modelName": config_entry.data[CONF_NAME],
-            "modelNumber": config_entry.data[CONF_FIRMWARE],
+            "modelName": _device_text(config_entry.data[CONF_NAME]),
+            "modelNumber": _device_text(config_entry.data[CONF_FIRMWARE]),
             "serialNumber": config_entry.data[CONF_MAC],
             "UDN": config_entry.data[CONF_UDN],
         }

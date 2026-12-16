@@ -5,7 +5,6 @@ import re
 import os
 from typing import Dict, Optional
 
-import async_timeout
 from voluptuous import (
     Optional,
     Schema,
@@ -147,7 +146,7 @@ class MyhomeFlowHandler(ConfigFlow, domain=DOMAIN):
         # 1. Discover local gateways via SSDP (fast, 3s timeout)
         if self.discovered_gateways is None:
             try:
-                with async_timeout.timeout(3):
+                async with asyncio.timeout(3):
                     local_gateways = await find_gateways()
             except Exception:
                 local_gateways = []
